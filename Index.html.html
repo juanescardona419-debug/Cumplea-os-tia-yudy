@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Yudi</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      background-color: #ffe4f0;
+    }
+    section {
+      display: none;
+      padding: 30px;
+    }
+    .active {
+      display: block;
+    }
+    header {
+      background: linear-gradient(45deg, #ff69b4, #000, #fff);
+      padding: 40px;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 3px 3px #ff1493;
+    }
+    button {
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    button:hover {
+      background-color: #d63384;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: 2px solid #ff69b4;
+      width: 200px;
+    }
+    .mensaje {
+      background: white;
+      border: 3px dotted #ff69b4;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #d63384;
+    }
+    .corazon {
+      font-size: 60px;
+      color: red;
+      animation: latir 1s infinite;
+    }
+    @keyframes latir {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de inicio -->
+  <section id="inicio" class="active">
+    <header>🎀 Bienvenida a la sorpresa de Minnie 🎂</header>
+    <p>Presiona el botón para comenzar 🎉</p>
+    <button onclick="mostrar('registro')">Comenzar</button>
+  </section>
+
+  <!-- Crear cuenta -->
+  <section id="registro">
+    <header>📝 Crear cuenta</header>
+    <input type="text" id="nuevoUsuario" placeholder="Usuario"><br>
+    <input type="password" id="nuevoPass" placeholder="Contraseña"><br>
+    <button onclick="registrar()">Registrar</button>
+  </section>
+
+  <!-- Iniciar sesión -->
+  <section id="login">
+    <header>🔑 Iniciar sesión</header>
+    <input type="text" id="usuario" placeholder="Usuario"><br>
+    <input type="password" id="pass" placeholder="Contraseña"><br>
+    <button onclick="login()">Entrar</button>
+  </section>
+
+  <!-- Sorpresa de cumpleaños -->
+  <section id="cumple">
+    <header>🎉 ¡Feliz Cumpleaños Yudi! 🎂</header>
+    <div class="mensaje">
+      🌸 Querida Yudi, que tu día sea tan alegre y mágico como Minnie 🎀 <br><br>
+      Que nunca falten las sonrisas, los abrazos y los sueños cumplidos. <br><br>
+      <span class="corazon">❤️</span>
+    </div>
+    <!-- Reproductor de música -->
+    <audio id="musica" src="cumpleanos_diomedes.mp3"></audio>
+  </section>
+
+  <script>
+    let usuarioGuardado = "";
+    let passGuardado = "";
+
+    function mostrar(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function registrar() {
+      const user = document.getElementById("nuevoUsuario").value;
+      const pass = document.getElementById("nuevoPass").value;
+
+      if(user && pass) {
+        usuarioGuardado = user;
+        passGuardado = pass;
+        alert("Cuenta creada con éxito 🎉");
+        mostrar("login");
+      } else {
+        alert("Por favor, llena todos los campos");
+      }
+    }
+
+    function login() {
+      const user = document.getElementById("usuario").value;
+      const pass = document.getElementById("pass").value;
+
+      if(user === usuarioGuardado && pass === passGuardado) {
+        mostrar("cumple");
+        reproducirMusica();
+      } else {
+        alert("Usuario o contraseña incorrectos ❌");
+      }
+    }
+
+    function reproducirMusica() {
+      let audio = document.getElementById("musica");
+      audio.play().catch(error => {
+        console.log("El navegador bloqueó la reproducción automática. Haz clic en pantalla para escuchar.");
+      });
+    }
+  </script>
+
+</body>
+</html>
